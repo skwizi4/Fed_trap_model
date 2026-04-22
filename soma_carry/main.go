@@ -38,7 +38,7 @@ type SOMASummary struct {
 	AsOf              string  `json:"as_of"`
 	SOMABalanceB      float64 `json:"soma_balance_b"`
 	ReservesB         float64 `json:"reserves_b"`
-	IONRBRate         float64 `json:"iorb_rate_pct"`
+	IORBRate          float64 `json:"iorb_rate_pct"`
 	ONRRPBalanceB     float64 `json:"onrrp_balance_b"`
 	ONRRPRate         float64 `json:"onrrp_rate_pct"`
 	NetCarryAnnualB   float64 `json:"net_carry_annual_b"`
@@ -51,7 +51,7 @@ type SOMASummary struct {
 // ScenarioResult holds a projected deferred asset path under one IORB assumption.
 type ScenarioResult struct {
 	Label    string             `json:"label"`
-	IONRBPct float64            `json:"iorb_pct"`
+	IORBPct  float64            `json:"iorb_pct"`
 	Points   []shared.DataPoint `json:"points"`
 }
 
@@ -97,7 +97,7 @@ func main() {
 		Date:         iorb.Date,
 		SOMABalance:  (somaT.Value + somaMBS.Value) / 1000.0,
 		Reserves:     reserves.Value / 1000.0,
-		IONRBRate:    iorb.Value,
+		IORBRate:     iorb.Value,
 		ONRRPBalance: onrrpBal.Value, // already in $B
 		ONRRPRate:    onrrpRate.Value,
 	}
@@ -110,7 +110,7 @@ func main() {
 		AsOf:              snap.Date.Format("2006-01-02"),
 		SOMABalanceB:      snap.SOMABalance,
 		ReservesB:         snap.Reserves,
-		IONRBRate:         snap.IONRBRate,
+		IORBRate:          snap.IORBRate,
 		ONRRPBalanceB:     snap.ONRRPBalance,
 		ONRRPRate:         snap.ONRRPRate,
 		NetCarryAnnualB:   netCarry,
@@ -153,14 +153,14 @@ func printSummary(s SOMASummary) {
 	fmt.Printf("  As of:               %s\n", s.AsOf)
 	fmt.Printf("  SOMA Balance:        $%.1fB\n", s.SOMABalanceB)
 	fmt.Printf("  Reserves:            $%.1fB\n", s.ReservesB)
-	fmt.Printf("  IORB:                %.2f%%\n", s.IONRBRate)
+	fmt.Printf("  IORB:                %.2f%%\n", s.IORBRate)
 	fmt.Printf("  ON RRP Balance:      $%.1fB\n", s.ONRRPBalanceB)
 	fmt.Printf("  ON RRP Rate:         %.2f%%\n", s.ONRRPRate)
 	fmt.Println("─────────────────────────────────────────────────────────")
 	fmt.Printf("  SOMA Weighted Yield: %.2f%% (2025 Fed annual financials)\n", s.SOMAWeightedYield)
 	fmt.Printf("  Operating Expenses:  $%.1fB/yr (Fed 2025 annual report)\n", s.OperatingExpenses)
 	fmt.Printf("  SOMA income:         $%.1fB/yr\n", s.SOMAWeightedYield/100*s.SOMABalanceB)
-	fmt.Printf("  Reserve cost:        $%.1fB/yr\n", s.IONRBRate/100*s.ReservesB)
+	fmt.Printf("  Reserve cost:        $%.1fB/yr\n", s.IORBRate/100*s.ReservesB)
 	fmt.Printf("  Net Carry (annual):  $%.1fB/yr", s.NetCarryAnnualB)
 	if s.NetCarryAnnualB < 0 {
 		fmt.Printf("  ← FED IS LOSING MONEY\n")
@@ -179,7 +179,7 @@ func printSummary(s SOMASummary) {
 //	Base  = current IORB          (no change)
 //	Bull  = current IORB - 1.00pp (continued cuts)
 func projectScenarios(snap Snapshot) []ScenarioResult {
-	liveIORB := snap.IONRBRate
+	liveIORB := snap.IORBRate
 	iorbPaths := []struct {
 		label string
 		iorb  float64
@@ -196,7 +196,7 @@ func projectScenarios(snap Snapshot) []ScenarioResult {
 		monthlyCarry := make([]shared.DataPoint, 12)
 		for m := 0; m < 12; m++ {
 			s := snap
-			s.IONRBRate = path.iorb
+			s.IORBRate = path.iorb
 			s.Date = start.AddDate(0, m+1, 0)
 			monthlyCarry[m] = shared.DataPoint{
 				Date:  s.Date,
@@ -205,9 +205,9 @@ func projectScenarios(snap Snapshot) []ScenarioResult {
 		}
 		projected := DeferredAssetTimeSeries(monthlyCarry)
 		results = append(results, ScenarioResult{
-			Label:    path.label,
-			IONRBPct: path.iorb,
-			Points:   projected,
+			Label:   path.label,
+			IORBPct: path.iorb,
+			Points:  projected,
 		})
 	}
 	return results
