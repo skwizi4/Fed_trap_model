@@ -5,10 +5,8 @@
 *.exe
 *.test
 
-# Игнорируем всё внутри папки results
 results/*
 
-# Но делаем исключение для файла .gitkeep
 !results/.gitkeep
 
 # Go build cache
