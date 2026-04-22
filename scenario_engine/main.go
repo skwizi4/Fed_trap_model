@@ -15,6 +15,8 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+
+	"fed_structural_trap/shared"
 )
 
 func main() {
@@ -38,7 +40,7 @@ func main() {
 	}
 
 	fmt.Printf("  SOMA loaded:   IORB=%.2f%%, BS≈$%.0fB, Breakeven=%.2f%%\n",
-		soma.IONRBRate, soma.SOMABalanceB, soma.BreakevenIORBPct)
+		soma.IORBRate, soma.SOMABalanceB, soma.BreakevenIORBPct)
 	fmt.Printf("  eSLR loaded:   Reserve floor = $%.0fB\n", eslr.FloorMidB)
 	fmt.Printf("  Fiscal loaded: r−g = %+.2f%%, stability threshold = %.2f%%\n",
 		fiscal.RMinusG, fiscal.StabilityThreshold)
@@ -47,8 +49,8 @@ func main() {
 	const iorbSteps = 51
 	const bsSteps = 61
 
-	iorbAxis := linspace(1.0, 6.0, iorbSteps)
-	bsAxis := linspace(4000, 10000, bsSteps)
+	iorbAxis := shared.Linspace(1.0, 6.0, iorbSteps)
+	bsAxis := shared.Linspace(4000, 10000, bsSteps)
 
 	grid, feasibleCount := FeasibilityGrid(
 		soma, eslr.FloorMidB,
@@ -97,7 +99,7 @@ func main() {
 
 // runPythonChart calls the matplotlib script via os/exec.
 func runPythonChart() error {
-	pythons := []string{"python3", "python", "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"}
+	pythons := []string{"python3", "python"}
 	script := "scenario_engine/chart.py"
 
 	for _, py := range pythons {

@@ -66,7 +66,7 @@ type Snapshot struct {
 	Date         time.Time
 	SOMABalance  float64 // billions USD (Treasuries + MBS held outright)
 	Reserves     float64 // billions USD (bank reserves at the Fed, WRESBAL)
-	IONRBRate    float64 // percent (e.g. 3.65)
+	IORBRate     float64 // percent (e.g. 3.65)
 	ONRRPBalance float64 // billions USD
 	ONRRPRate    float64 // percent
 }
@@ -83,7 +83,7 @@ type Snapshot struct {
 // Returns billions USD/year; negative = Fed is losing money (accumulates Deferred Asset).
 func NetCarryAnnual(s Snapshot) float64 {
 	income := SOMAWeightedYield * s.SOMABalance
-	costReserves := (s.IONRBRate / 100.0) * s.Reserves
+	costReserves := (s.IORBRate / 100.0) * s.Reserves
 	costONRRP := (s.ONRRPRate / 100.0) * s.ONRRPBalance
 	return income - costReserves - costONRRP - OperatingExpensesB
 }
@@ -160,8 +160,8 @@ func BreakevenSurface(
 	onrrpBalance, onrrpRate float64,
 ) (somaAxis, reserveAxis []float64, surface [][]float64) {
 
-	somaAxis = linspace(somaRange[0], somaRange[1], somaSteps)
-	reserveAxis = linspace(reserveRange[0], reserveRange[1], reserveSteps)
+	somaAxis = shared.Linspace(somaRange[0], somaRange[1], somaSteps)
+	reserveAxis = shared.Linspace(reserveRange[0], reserveRange[1], reserveSteps)
 	surface = make([][]float64, somaSteps)
 
 	for i, soma := range somaAxis {
@@ -216,15 +216,3 @@ func BreakevenCurveVsBS(
 	return curve
 }
 
-// linspace returns n evenly spaced values from start to end (inclusive).
-func linspace(start, end float64, n int) []float64 {
-	if n <= 1 {
-		return []float64{start}
-	}
-	out := make([]float64, n)
-	step := (end - start) / float64(n-1)
-	for i := range out {
-		out[i] = start + float64(i)*step
-	}
-	return out
-}

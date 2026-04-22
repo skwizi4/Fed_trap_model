@@ -5,7 +5,7 @@ PYTHON := python3
 -include .env
 export FRED_API_KEY
 
-.PHONY: all module1 module2 module3 engine charts chart1 chart2 chart3 clean deps check-key build
+.PHONY: all module1 module2 module3 engine charts chart1 chart2 chart3 clean deps check-key build test
 
 # ── Guard: fail early with a clear message if key is missing ──────────────────
 check-key:
@@ -63,15 +63,19 @@ engine:
 charts: chart1 chart2 chart3 chart4
 
 chart1:
+	@mkdir -p results
 	$(PYTHON) soma_carry/chart.py
 
 chart2:
+	@mkdir -p results
 	$(PYTHON) eslr_constraint/chart.py
 
 chart3:
+	@mkdir -p results
 	$(PYTHON) fiscal_sustainability/chart.py
 
 chart4:
+	@mkdir -p results
 	$(PYTHON) scenario_engine/chart.py
 
 ## Compile check — all four modules
@@ -81,6 +85,10 @@ build:
 	$(GO) build -o /tmp/fiscal_sust_bin       ./fiscal_sustainability/
 	$(GO) build -o /tmp/scenario_engine_bin   ./scenario_engine/
 	@echo "All modules compiled OK"
+
+## Run all Go unit tests
+test:
+	$(GO) test ./soma_carry/ ./fiscal_sustainability/ ./shared/ -v
 
 clean:
 	rm -f results/*.json results/*.png
