@@ -1,6 +1,6 @@
 # Fed Structural Trap Model
 
-A quantitative multi-module model demonstrating that the Federal Reserve faces a structural conflict between three simultaneous constraints — making a conventional "exit" from its current policy regime mathematically infeasible.
+A quantitative multi-module model demonstrating that the Federal Reserve faces a structural conflict between three simultaneous constraints — leaving no conventional exit path from its current policy regime under present calibration.
 
 ## The Thesis
 
@@ -9,7 +9,7 @@ The Fed cannot simultaneously achieve:
 - **Low IORB** — needed to avoid remittance losses on reserves
 - **Stable money markets** — requires reserves above the eSLR regulatory floor
 
-This is the **Balance Sheet Trilemma** (FEDS Notes, Jan 2026), confirmed by the model's feasibility zone calculation.
+This is the **Balance Sheet Trilemma** (FEDS Notes, Jan 2026), confirmed by the model's feasibility zone calculation. Under current calibration the feasibility zone shrinks toward zero, leaving no conventional exit path without regulatory or structural adjustment.
 
 ## Architecture
 
@@ -74,18 +74,20 @@ r(t) = r_terminal − (r_terminal − r_initial) × (1 − rollover)^t
 
 Bull scenario matches **CBO Long-Term Budget Outlook 2025** baseline of ~133% by 2035.
 
+Note: fiscal sustainability (r−g framework) is driven by DGS10 (10-year Treasury yield), not by IORB. These are distinct variables with a variable term premium between them. Fiscal sustainability is therefore analysed in its own module with its own chart and is not projected onto the (IORB, Balance Sheet) feasibility plane.
+
 Outputs: `results/fiscal_results.json`, `results/fiscal_chart.png`
 
 ### Scenario Engine — Feasibility Zone
 
-Builds a 2D grid over (IORB × Balance Sheet) space and marks each cell as feasible (both hard constraints satisfied simultaneously) or infeasible.
+Builds a 2D grid over (IORB × Balance Sheet) space and marks each cell as feasible (both hard constraints satisfied simultaneously) or constrained (at least one violated).
 
 **Two hard structural constraints:**
 - 🔴 **SOMA Carry** — IORB must be below breakeven curve (red diagonal)
 - 🔵 **eSLR Floor** — Balance Sheet must exceed minimum (blue vertical)
 
 **One warning reference:**
-- 🟢 **Fiscal Warning** — horizontal line at SOMA breakeven IORB
+- 🟢 **Fiscal Warning** — horizontal line at SOMA breakeven IORB; above this level SOMA losses accelerate and short-term debt costs rise together
 
 Output: `results/chart_data.json`, `results/fed_feasibility_chart.png`
 
@@ -146,6 +148,14 @@ make clean
 
 Primary balance (−3% GDP, ex-interest): CBO Budget & Economic Outlook FY2025.
 SOMA yield (2.15%) and deferred asset ($250B): Fed 2025 Annual Report.
+
+## Model Limitations and Conservative Assumptions
+
+**SOMA yield held constant at 2.15%.** In reality, ongoing QT causes portfolio aging — short-dated low-coupon bonds mature first, so the blended yield drifts slightly upward over time. This means the model modestly overstates SOMA losses and the breakeven IORB, producing a slight conservative (pessimistic) bias. Without the full maturity composition schedule from TreasuryDirect this drift cannot be precisely modelled; the constant-yield assumption is methodologically correct for the available data. A fair characterisation: *"SOMA yield held constant at 2.15%; QT-driven portfolio aging may marginally improve yield as short-dated low-coupon bonds mature first — this creates a slight conservative bias in the model."*
+
+**eSLR floor as a policy variable, not a physical constant.** The eSLR minimum reserve floor is a regulatory parameter, not a law of nature. A rule change — such as permanently exempting Treasuries and reserves from the SLR denominator, as discussed during the COVID period — would shift the blue vertical line left and mechanically expand the feasibility zone. The model treats the current calibration as binding; any regulatory reform would require recalibration. The conclusion is not "exit is permanently impossible" but rather "no conventional exit path exists under current calibration without such adjustment."
+
+**Inflation channel not modelled.** The fiscal sustainability module does not incorporate the inflation channel: higher inflation raises nominal GDP growth g, improving r−g dynamics and mechanically slowing debt accumulation. This is a separate equilibrium mechanism (financial repression, Sargent-Wallace) that requires a joint macro model outside the scope of this framework. The model's debt projections should therefore be read as conditional on inflation remaining near the Fed's 2.5% trend assumption.
 
 ## Key References
 

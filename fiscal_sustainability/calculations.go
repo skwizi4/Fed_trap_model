@@ -170,32 +170,6 @@ func StabilityThreshold(primaryBalanceGDP, debtGDP float64) float64 {
 	return primaryBalanceGDP / debtGDP
 }
 
-// SustainabilityBoundary traces the fiscal boundary on the (IORB, BS) chart.
-// See full derivation in package comment (term premium model).
-func SustainabilityBoundary(
-	iorbRange [2]float64, iorbSteps int,
-	nominalGrowth, primaryBalanceGDP, debtGDP float64,
-) [][2]float64 {
-	threshold := StabilityThreshold(primaryBalanceGDP, debtGDP)
-	maxR := nominalGrowth + threshold
-
-	result := make([][2]float64, 0, iorbSteps)
-	step := (iorbRange[1] - iorbRange[0]) / float64(iorbSteps-1)
-
-	for i := 0; i < iorbSteps; i++ {
-		iorb := iorbRange[0] + float64(i)*step
-		bsB := 6500 + (iorb/100.0+0.0050-maxR)/0.0001
-		if bsB < 4000 {
-			bsB = 4000
-		}
-		if bsB > 12000 {
-			bsB = 12000
-		}
-		result = append(result, [2]float64{iorb, bsB})
-	}
-	return result
-}
-
 // ---- Scenario projection ----------------------------------------------------
 
 // FiscalScenario defines a 10-year debt projection scenario.

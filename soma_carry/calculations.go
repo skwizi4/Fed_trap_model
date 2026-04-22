@@ -34,6 +34,14 @@ const (
 	//
 	// This is lower than naive expectation because the portfolio is dominated
 	// by old low-coupon bonds issued in 2020-2022 at near-zero rates.
+	//
+	// Conservative bias note: the yield is held constant at 2.15% throughout
+	// projections. In reality, ongoing QT causes portfolio aging — short-dated
+	// low-coupon bonds mature first, so the blended yield drifts slightly
+	// upward over time. This means the model modestly overstates SOMA losses
+	// and the breakeven IORB, creating a slight conservative (pessimistic) bias.
+	// Without the full maturity composition schedule this drift cannot be
+	// precisely modelled; the constant-yield assumption is the correct choice.
 	SOMAWeightedYield = 0.0215
 
 	// OperatingExpensesB is the Fed system's total annual operating cost.

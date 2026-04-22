@@ -159,13 +159,7 @@ func main() {
 		})
 	}
 
-	// ── 5. Sustainability boundary curve ─────────────────────────────────────
-	boundaryCurve := SustainabilityBoundary(
-		[2]float64{1.0, 6.0}, 51,
-		g, primaryBalanceGDP, debtGDP,
-	)
-
-	// ── 6. Write output ───────────────────────────────────────────────────────
+	// ── 5. Write output ───────────────────────────────────────────────────────
 	type Output struct {
 		LiveR               float64      `json:"live_r_pct"`
 		LiveRealGrowth      float64      `json:"live_real_growth_pct"`
@@ -181,7 +175,6 @@ func main() {
 		RateResetInitialPct float64      `json:"rate_reset_initial_pct"`
 		RolloverFractionPct float64      `json:"rollover_fraction_pct"`
 		Scenarios           []ScenOutput `json:"scenarios"`
-		BoundaryCurve       [][2]float64 `json:"boundary_curve_iorb_vs_bs"`
 	}
 
 	out := Output{
@@ -198,7 +191,6 @@ func main() {
 		RateResetInitialPct: RateResetInitial * 100,
 		RolloverFractionPct: RolloverFraction * 100,
 		Scenarios:           scenOutputs,
-		BoundaryCurve:       boundaryCurve,
 	}
 
 	if err := os.MkdirAll("results", 0755); err != nil {
