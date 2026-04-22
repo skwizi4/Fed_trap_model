@@ -47,7 +47,9 @@
       "Bash(unset FRED_API_KEY)",
       "Bash(make all:*)",
       "Bash(make charts:*)",
-      "Bash(go vet *)"
+      "Bash(go vet *)",
+      "Bash(/opt/homebrew/bin/go test *)",
+      "Bash(gh pr create --title 'Fix 9 code-quality issues: DRY, typos, reserves methodology, tests, README' --body ' *)"
     ]
   }
 }
