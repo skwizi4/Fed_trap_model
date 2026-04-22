@@ -1,0 +1,19 @@
+# API keys — never commit
+.env
+
+# Build outputs
+*.exe
+*.test
+
+# Игнорируем всё внутри папки results
+results/*
+
+# Но делаем исключение для файла .gitkeep
+!results/.gitkeep
+
+# Go build cache
+vendor/
+
+
+#Settings_For_claude
+CLAUDE_CODE_INSTRUCTIONS.md

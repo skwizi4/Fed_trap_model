@@ -1,0 +1,91 @@
+{
+  "_comment": "G-SIB eSLR data — sourced from FY2025 10-K filings (period December 31, 2024 comparative data)",
+  "_source": "SEC EDGAR 10-K filings, fiscal year ending December 31, 2025 (contains Q4 2024 comparative column)",
+  "_last_updated": "2026-03-30",
+  "_methodology": {
+    "slr_formula": "SLR = Tier1_Capital / Total_Leverage_Exposure",
+    "tle_components": "Average on-balance sheet assets (less deductions) + off-balance sheet exposures (derivatives, repo, commitments)",
+    "reserves_in_tle": "Reserves held at the Fed ARE included in TLE as on-balance sheet assets. Increasing reserves INCREASES TLE and DECREASES SLR.",
+    "absorption_capacity": "Max additional TLE absorb = Tier1 / min_required_pct - current_TLE. This is how much TLE (including new reserves) can grow before breaching the minimum SLR floor.",
+    "custodial_bank_note": "BNY Mellon and State Street benefit from EGRRCPA exclusion: qualifying central bank deposits excluded from TLE denominator, making their TLE and effective SLR differ from other banks."
+  },
+  "minimum_required_pct": 5.0,
+  "gsib_surcharge_avg_pct": 0.0,
+  "note_new_rule": "Nov 2025 final rule changes eSLR buffer to 50% of Method 1 G-SIB surcharge (effective Jan 1, 2026). For some banks this reduces the minimum below 5%. Model uses Q4 2024 regime (5.0% minimum).",
+  "banks": [
+    {
+      "name": "JPMorgan Chase",
+      "ticker": "JPM",
+      "slr_pct": 6.1,
+      "tier1_capital_b": 294.9,
+      "total_leverage_exposure_b": 4837.6,
+      "source": "JPM 10-K FY2025, Dec 31, 2024 column. Tier1=$294,881M, TLE=$4,837,568M, SLR=6.1%"
+    },
+    {
+      "name": "Bank of America",
+      "ticker": "BAC",
+      "slr_pct": 5.9,
+      "tier1_capital_b": 223.5,
+      "total_leverage_exposure_b": 3818.0,
+      "source": "BAC 10-K FY2025, Dec 31, 2024 column. Tier1=$223,458M, Supplementary leverage exposure=$3,818B, SLR=5.9%"
+    },
+    {
+      "name": "Citigroup",
+      "ticker": "C",
+      "slr_pct": 5.85,
+      "tier1_capital_b": 174.6,
+      "total_leverage_exposure_b": 2985.4,
+      "source": "Citi 10-K FY2025, Dec 31, 2024 column. TLE=$2,985,418M, SLR=5.85%. Tier1 derived: TLE × SLR = $174.6B"
+    },
+    {
+      "name": "Goldman Sachs",
+      "ticker": "GS",
+      "slr_pct": 5.5,
+      "tier1_capital_b": 115.6,
+      "total_leverage_exposure_b": 2120.8,
+      "source": "GS 10-K FY2025, Dec 31, 2024 column. Tier1=$115,647M, TLE=$2,120,756M, SLR=5.5%"
+    },
+    {
+      "name": "Morgan Stanley",
+      "ticker": "MS",
+      "slr_pct": 5.6,
+      "tier1_capital_b": 85.0,
+      "total_leverage_exposure_b": 1517.7,
+      "source": "MS 10-K FY2025, Dec 31, 2024 column. Supplementary leverage exposure=$1,517,687M, SLR=5.6%. Tier1 derived: $85.0B"
+    },
+    {
+      "name": "Wells Fargo",
+      "ticker": "WFC",
+      "slr_pct": 6.2,
+      "tier1_capital_b": 127.8,
+      "total_leverage_exposure_b": 2052.1,
+      "source": "WFC 10-K FY2025, Dec 31, 2025 column (Q4 2024 comparative not separately parsed). TLE=$2,052,117M, SLR=6.23%. Note: may reflect FY2025 not FY2024."
+    },
+    {
+      "name": "BNY Mellon",
+      "ticker": "BK",
+      "slr_pct": 6.5,
+      "tier1_capital_b": 23.0,
+      "total_leverage_exposure_b": 353.5,
+      "source": "BNY 10-K FY2025, Dec 31, 2024 column. Total leverage exposure for SLR=$353,523M, SLR=6.5%. Custodial exclusion applies: central bank deposits excluded from TLE."
+    },
+    {
+      "name": "State Street",
+      "ticker": "STT",
+      "slr_pct": 6.0,
+      "tier1_capital_b": 16.6,
+      "total_leverage_exposure_b": 269.6,
+      "source": "STT 10-K FY2025, Dec 31, 2024 column. Total assets for SLR=$269,633M (after $87,496M central bank deposit exclusion), Tier1=$16,615M, SLR~6.0%."
+    }
+  ],
+  "calibration": {
+    "sept_2019_reserves_b": 1500,
+    "sept_2019_repo_rate_spike_pct": 10.0,
+    "dec_2019_fed_injection_b": 400,
+    "total_gsib_tle_b": 18954.7,
+    "sept_2019_gsib_total_assets_approx_b": 10000,
+    "estimated_reserve_floor_low_b": 3000,
+    "estimated_reserve_floor_high_b": 3500,
+    "note": "Sept 2019 repo stress at $1.5T reserves / ~$10T bank assets = 15% ratio. Today G-SIB TLE ~$19T × 15% = $2.85T floor. Fed estimates $3.0-3.5T as ample/scarce boundary."
+  }
+}
