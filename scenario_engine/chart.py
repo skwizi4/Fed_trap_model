@@ -175,7 +175,7 @@ legend_elements = [
     Line2D([0],[0], color="#4da6ff", lw=2.5, linestyle="--",
            label=f"eSLR Floor Min BS {eslr_min_bs/1000:.2f}T (reserves >= {eslr_floor/1000:.2f}T)"),
     Line2D([0],[0], color="#3fb950", lw=2.0, linestyle="--",
-           label=f"IORB = {fiscal_warning_iorb:.2f}% — Breakeven & Fiscal Warning Zone"),
+           label=f"IORB = {fiscal_warning_iorb:.2f}% — Fed in net loss at current balance sheet"),
     Line2D([0],[0], marker="o", color="#ffffff", markersize=8, lw=0,
            label="Current Fed Position"),
 ]

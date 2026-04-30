@@ -28,21 +28,22 @@
 //
 // In reality, QE routing matters:
 //
-//   Scenario A — Fed buys from a BANK directly:
-//     Bank sells bond → receives reserves. Both are on-balance-sheet.
-//     Bond exits TLE, reserves enter TLE. NET CHANGE IN TLE = 0.
-//     SLR is UNAFFECTED. Bank can absorb unlimited such transactions.
+//	Scenario A — Fed buys from a BANK directly:
+//	  Bank sells bond → receives reserves. Both are on-balance-sheet.
+//	  Bond exits TLE, reserves enter TLE. NET CHANGE IN TLE = 0.
+//	  SLR is UNAFFECTED. Bank can absorb unlimited such transactions.
 //
-//   Scenario B — Fed buys from a FUND (non-bank seller):
-//     Fund sells bond → Fed pays reserves to fund's custodian bank.
-//     Bank now has: +Reserves (asset) and +Client Deposit (liability).
-//     BOTH enter TLE → TLE grows by 100% of the purchase amount.
-//     SLR deteriorates proportionally to the purchase.
+//	Scenario B — Fed buys from a FUND (non-bank seller):
+//	  Fund sells bond → Fed pays reserves to fund's custodian bank.
+//	  Bank now has: +Reserves (asset) and +Client Deposit (liability).
+//	  BOTH enter TLE → TLE grows by 100% of the purchase amount.
+//	  SLR deteriorates proportionally to the purchase.
 //
 // Therefore:
-//   TLEAbsorptionCapacity = MAX capacity assuming 100% Scenario B (all via funds).
-//   True remaining capacity = somewhere between 0% and this maximum,
-//   depending on the actual mix of bank vs non-bank sellers during QE.
+//
+//	TLEAbsorptionCapacity = MAX capacity assuming 100% Scenario B (all via funds).
+//	True remaining capacity = somewhere between 0% and this maximum,
+//	depending on the actual mix of bank vs non-bank sellers during QE.
 //
 // The function provides a CONSERVATIVE (worst-case) upper bound, not a forecast.
 //
@@ -56,9 +57,9 @@
 // needed to maintain smooth repo market function grows proportionally.
 //
 // The 12% factor (revised from the old 15% Sept-2019 analog) reflects:
-//   1. Post-2019 repo stress analysis → banks need ~10-12% of TLE in reserves
-//   2. Standing Repo Facility (SRF, 2021): acts as backstop, reduces floor slightly
-//   3. Current FRBNY research consensus: 10-13% range, mid = 12%
+//  1. Post-2019 repo stress analysis → banks need ~10-12% of TLE in reserves
+//  2. Standing Repo Facility (SRF, 2021): acts as backstop, reduces floor slightly
+//  3. Current FRBNY research consensus: 10-13% range, mid = 12%
 //
 // Reference: FRBNY Staff Report, "Reserves Were Not So Ample After All" (2022)
 package main
